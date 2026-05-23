@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Travel Copilot Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__copy">
+          <div class="tag">AI Travel Sales Studio</div>
+          <h1>Turn travel inquiries into launch-ready itineraries.</h1>
+          <p>
+            Craft premium, day-wise trips with instant pricing and shareable PDFs. Built for fast-moving sales teams.
+          </p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" id="launchSample">Use a sample inquiry</button>
+            <button class="btn btn--ghost" id="clearForm">Clear</button>
+          </div>
+        </div>
+        <div class="hero__card">
+          <div class="hero__card-label">Live Output Preview</div>
+          <div class="preview" id="previewBox">
+            <div class="preview__line">Destination: —</div>
+            <div class="preview__line">Duration: —</div>
+            <div class="preview__line">Budget: —</div>
+            <div class="preview__line">Price: —</div>
+            <div class="preview__line">PDF: —</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="studio">
+        <section class="panel">
+          <h2>Lead Intake</h2>
+          <p class="panel__hint">Describe the trip in one or two sentences.</p>
+          <textarea
+            id="query"
+            placeholder="Example: Plan a 5-day Tokyo family trip in October under INR 1.5 lakh with cultural activities and local food."
+          ></textarea>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="generateBtn">Generate Trip</button>
+            <div class="status" id="status">Ready</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Pipeline Status</h2>
+          <p class="panel__hint">Live signals from the API and last generated output.</p>
+          <div class="status-grid">
+            <div class="status-card">
+              <div class="status-label">API Health</div>
+              <div class="status-value" id="healthStatus">Checking...</div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Last Record</div>
+              <div class="status-value" id="lastRecord">—</div>
+            </div>
+            <div class="status-card">
+              <div class="status-label">Last PDF</div>
+              <div class="status-value" id="lastPdf">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--wide">
+          <h2>Generated Itinerary</h2>
+          <div class="output" id="itinerary"></div>
+        </section>
+
+        <section class="panel panel--wide">
+          <h2>Sales Playbook</h2>
+          <div class="playbook">
+            <div class="playbook__item">
+              <span class="playbook__step">01</span>
+              Capture the lead intent (destination, budget, travel window).
+            </div>
+            <div class="playbook__item">
+              <span class="playbook__step">02</span>
+              Generate the itinerary and validate the day-wise structure.
+            </div>
+            <div class="playbook__item">
+              <span class="playbook__step">03</span>
+              Share the PDF and log follow-up notes in the CRM.
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Lead Summary</h2>
+          <div class="summary" id="lead"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Pricing</h2>
+          <div class="pricing" id="price"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>AI Travel Copilot MVP</div>
+        <div>FastAPI + Groq + ChromaDB + ReportLab</div>
+      </footer>
+    </div>
+
+    <script src="/ui/app.js"></script>
+  </body>
+</html>
