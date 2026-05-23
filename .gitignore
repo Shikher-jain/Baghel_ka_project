@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment files
+.env
+.env.*
+
+# Local databases and vector stores
+*.db
+*.sqlite3
+data/chroma_db/
+
+# Generated assets
+generated_pdfs/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
